@@ -80,7 +80,7 @@ int main(){
     gait_table[ANKLE][MID_STANCE].angle = degtorad(6.2);
     gait_table[ANKLE][TERMINAL_STANCE].angle = degtorad(15.1);
     gait_table[ANKLE][PRE_SWING].angle = degtorad(18.0);
-    gait_table[ANKLE][INITIAL_SWING].angle = degtorad(6.7);
+    gait_table[ANKLE][INITIAL_SWING].angle = degtorad(-15.0);
     gait_table[ANKLE][MID_SWING].angle = degtorad(16.3);
     gait_table[ANKLE][TERMINAL_SWING].angle = degtorad(11.3);
 
@@ -111,8 +111,9 @@ int main(){
     double total_power[2][3] = {};
     int steps = 0;
     double avg_power[2][3] = {};
-    double body_weight = 735.75;    // (75kg body weight * 9.81)
+    double force = 735.75;    // (75kg body weight * 9.81)
     double horizontal_force = 150.0;
+    double ankle_torque = -110.36;   // force * fore foot lever arm
 
     while(d->time < total_time){
         int left_phase = static_cast<int>(d->time / phase_duration) % 8;
@@ -132,22 +133,37 @@ int main(){
         }
 
         if(left_phase <= PRE_SWING){
-            d->xfrc_applied[6 * foot_id_left + 2] = body_weight;
-            d->xfrc_applied[6 * foot_id_left + 0] = 0.0;
-        }else{
-            d->xfrc_applied[6 * foot_id_left + 2] = 0.0;
+            d->xfrc_applied[6 * foot_id_left + 2] = force;
             d->xfrc_applied[6 * foot_id_left + 0] = horizontal_force;
+        }
+        else{
+            d->xfrc_applied[6 * foot_id_left + 2] = 0.0;
+            d->xfrc_applied[6 * foot_id_left + 0] = 0.0;
+        }
+
+        if(left_phase == TERMINAL_STANCE || left_phase == PRE_SWING){
+            d->xfrc_applied[6 * foot_id_left + 4] = ankle_torque;
+        }
+        else{
+            d->xfrc_applied[6 * foot_id_left + 4] = 0.0;
         }
         
 
         if(right_phase <= PRE_SWING){
-            d->xfrc_applied[6 * foot_id_right + 2] = body_weight;
-            d->xfrc_applied[6 * foot_id_right + 0] = 0.0;
-        }else{
-            d->xfrc_applied[6 * foot_id_right + 2] = 0.0;
+            d->xfrc_applied[6 * foot_id_right + 2] = force;
             d->xfrc_applied[6 * foot_id_right + 0] = horizontal_force;
         }
+        else{
+            d->xfrc_applied[6 * foot_id_right + 2] = 0.0;
+            d->xfrc_applied[6 * foot_id_right + 0] = 0.0;
+        }
 
+        if(right_phase == TERMINAL_STANCE || right_phase == PRE_SWING){
+            d->xfrc_applied[6 * foot_id_right + 4] = ankle_torque;
+        }
+        else{
+            d->xfrc_applied[6 * foot_id_right + 4] = 0.0;
+        }
 
         mj_step(m, d);
         steps++;

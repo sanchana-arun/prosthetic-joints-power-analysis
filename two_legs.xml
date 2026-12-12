@@ -93,13 +93,13 @@
   </worldbody>
 
   <actuator>
-    <position name="hip" joint="hip" kp="400" kv="10" ctrlrange="-1.047 1.570" forcerange="-150 150"/>
-    <position name="knee"  joint="knee"  kp="300" kv="10" ctrlrange="0 2.356" forcerange="-150 150"/>
-    <position name="ankle" joint="ankle" kp="150" kv="5"  ctrlrange="-0.436 0.436" forcerange="-150 150"/>
-    <position name="l_hip" joint="l_hip" kp="400" kv="10" ctrlrange="-1.047 1.570" forcerange="-150 150"/>
-    <position name="l_knee"  joint="l_knee"  kp="300" kv="10" ctrlrange="0 2.356" forcerange="-150 150"/>
-    <position name="l_ankle" joint="l_ankle" kp="150" kv="5"  ctrlrange="-0.436 0.436" forcerange="-150 150"/>
-  </actuator>
+  <position name="hip"     joint="hip"     kp="1500" kv="50" ctrlrange="-1.047 1.570" forcerange="-500 500"/>
+  <position name="knee"    joint="knee"    kp="1500" kv="50" ctrlrange="0 2.356"      forcerange="-500 500"/>
+  <position name="ankle"   joint="ankle"   kp="1000" kv="30" ctrlrange="-0.436 0.436" forcerange="-500 500"/>
+  <position name="l_hip"   joint="l_hip"   kp="1500" kv="50" ctrlrange="-1.047 1.570" forcerange="-500 500"/>
+  <position name="l_knee"  joint="l_knee"  kp="1500" kv="50" ctrlrange="0 2.356"      forcerange="-500 500"/>
+  <position name="l_ankle" joint="l_ankle" kp="1000" kv="30" ctrlrange="-0.436 0.436" forcerange="-500 500"/>
+</actuator>
 
   <sensor>
     <jointpos name="hip_pos"   joint="hip"/>
