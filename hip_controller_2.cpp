@@ -117,9 +117,17 @@ int main(){
         int left_phase = static_cast<int>(d->time / phase_duration) % 8;
         int right_phase = (left_phase + 4) % 8;
 
+        int left_next  = (left_phase + 1) % 8;
+        int right_next = (right_phase + 1) % 8;
+        double alpha = fmod(d->time, phase_duration)/phase_duration;
+
         for(int j = 0; j < 3; j++){
-            d->ctrl[actuator_id[LEFT][j]] = gait_table[j][left_phase].angle;
-            d->ctrl[actuator_id[RIGHT][j]] = gait_table[j][right_phase].angle;
+            // d->ctrl[actuator_id[LEFT][j]] = gait_table[j][left_phase].angle;
+            // d->ctrl[actuator_id[RIGHT][j]] = gait_table[j][right_phase].angle;
+
+            /* target = (1.0 - alpha) * current angle + alpha * next angle (linearly interpolating the angles) */
+            d->ctrl[actuator_id[LEFT][j]] = (1.0 - alpha)*gait_table[j][left_phase].angle + alpha*gait_table[j][left_next].angle;
+            d->ctrl[actuator_id[RIGHT][j]] = (1.0 - alpha)*gait_table[j][right_phase].angle + alpha*gait_table[j][right_next].angle;
         }
 
         if(left_phase <= PRE_SWING){
@@ -135,7 +143,6 @@ int main(){
         else{
             d->xfrc_applied[6 * foot_id_right + 2] = 0.0;
         }
-
 
         mj_step(m, d);
         steps++;
