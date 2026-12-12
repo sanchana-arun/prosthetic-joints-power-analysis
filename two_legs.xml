@@ -1,0 +1,128 @@
+<mujoco model="powered_hip_2leg">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 -9.81">
+  </option>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <material name="carbon"  rgba="0.25 0.28 0.32 1"/>
+    <material name="metal"   rgba="0.82 0.88 0.95 1" specular="0.4" shininess="0.5"/>
+    <material name="motor"   rgba="0.95 0.65 0.62 1"/>
+    <material name="floor"   rgba="0.94 0.96 0.94 1"/>
+    <material name="contact" rgba="0.2 0.6 0.9 1"/>
+  </asset>
+
+  <default>
+    <geom contype="0" conaffinity="1"/>
+    <joint damping="0.5" armature="0.02"/>
+    <default class="foot_contact">
+      <geom type="sphere" size="0.02" contype="1" conaffinity="0" condim="3"
+            friction="1.0 0.005 0.0001" material="contact"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light pos="1 -2 3" dir="-0.3 0.6 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="0 0 0.1" material="floor"
+          contype="1" conaffinity="1" friction="1.0 0.005 0.0001"/>
+
+    <body name="pelvis" pos="0 0 0.96">
+      <geom type="box" size="0.07 0.16 0.04" pos="0 0 0.10" material="carbon"/>
+      <geom type="box" size="0.05 0.01 0.07" pos="0 -0.15 0" material="carbon"/>
+      <geom type="box" size="0.05 0.01 0.07" pos="0  0.15 0" material="carbon"/>
+
+      <body name="thigh" pos="0 -0.09 0">
+        <!-- HIP range: -60 (extension, thigh swings back) to +90 (flexion, thigh swings forward). Degrees. -->
+        <joint name="hip" type="hinge" axis="0 -1 0" range="-60 90"/>
+        <geom type="cylinder" fromto="0 0.05 0 0 -0.05 0" size="0.055" material="motor" mass="1.5"/>
+        <geom type="capsule" fromto="0 0 -0.09 0 0 -0.22" size="0.06" material="carbon" mass="3"/>
+        <geom type="cylinder" fromto="0 0 -0.22 0 0 -0.43" size="0.018" material="metal" mass="0.5"/>
+
+        <body name="shank" pos="0 0 -0.43">
+          <!-- KNEE range: 0 to 135. cannot bend forward, only backward flexion. -->
+          <joint name="knee" type="hinge" axis="0 1 0" range="0 135"/>
+          <geom type="cylinder" fromto="0 0.05 0 0 -0.05 0" size="0.045" material="motor" mass="1.2"/>
+          <geom type="cylinder" fromto="0 0 -0.04 0 0 -0.40" size="0.018" material="metal" mass="0.6"/>
+
+          <body name="foot" pos="0 0 -0.43">
+            <!-- ANKLE range: -25 (toe down, plantarflexion) to +25 (toe up, dorsiflexion). Degrees. -->
+            <joint name="ankle" type="hinge" axis="0 -1 0" range="-25 25"/>
+            <geom type="cylinder" fromto="0 0.04 0 0 -0.04 0" size="0.035" material="motor" mass="0.8"/>
+            <geom type="cylinder" fromto="0 0.04 0 0 -0.04 0" size="0.04" material="motor" mass="0.8"/>
+            <geom type="capsule" fromto="-0.04 0 -0.035 0.14 0 -0.035" size="0.04" material="carbon" mass="0.7"/>
+            <geom name="heel_geom" class="foot_contact" pos="-0.06 0 -0.055"/>
+            <geom name="toe_geom"  class="foot_contact" pos=" 0.16 0 -0.055"/>
+            <site name="heel_site" pos="-0.06 0 -0.055" size="0.03" rgba="1 0 0 0.2"/>
+            <site name="toe_site"  pos=" 0.16 0 -0.055" size="0.03" rgba="0 1 0 0.2"/>
+          </body>
+        </body>
+      </body>
+
+      <body name="l_thigh" pos="0 0.09 0">
+        <!-- HIP range: -60 (extension, thigh swings back) to +90 (flexion, thigh swings forward). Degrees. -->
+        <joint name="l_hip" type="hinge" axis="0 -1 0" range="-60 90"/>
+        <geom type="cylinder" fromto="0 0.05 0 0 -0.05 0" size="0.055" material="motor" mass="1.5"/>
+        <geom type="capsule" fromto="0 0 -0.09 0 0 -0.22" size="0.06" material="carbon" mass="3"/>
+        <geom type="cylinder" fromto="0 0 -0.22 0 0 -0.43" size="0.018" material="metal" mass="0.5"/>
+
+        <body name="l_shank" pos="0 0 -0.43">
+          <!-- KNEE range: 0 to 135. cannot bend forward, only backward flexion. -->
+          <joint name="l_knee" type="hinge" axis="0 1 0" range="0 135"/>
+          <geom type="cylinder" fromto="0 0.05 0 0 -0.05 0" size="0.045" material="motor" mass="1.2"/>
+          <geom type="cylinder" fromto="0 0 -0.04 0 0 -0.40" size="0.018" material="metal" mass="0.6"/>
+
+          <body name="l_foot" pos="0 0 -0.43">
+            <!-- ANKLE range: -25 (toe down, plantarflexion) to +25 (toe up, dorsiflexion). Degrees. -->
+            <joint name="l_ankle" type="hinge" axis="0 -1 0" range="-25 25"/>
+            <geom type="cylinder" fromto="0 0.04 0 0 -0.04 0" size="0.035" material="motor" mass="0.8"/>
+            <geom type="cylinder" fromto="0 0.04 0 0 -0.04 0" size="0.04" material="motor" mass="0.8"/>
+            <geom type="capsule" fromto="-0.04 0 -0.035 0.14 0 -0.035" size="0.04" material="carbon" mass="0.7"/>
+            <geom name="l_heel_geom" class="foot_contact" pos="-0.06 0 -0.055"/>
+            <geom name="l_toe_geom"  class="foot_contact" pos=" 0.16 0 -0.055"/>
+            <site name="l_heel_site" pos="-0.06 0 -0.055" size="0.03" rgba="1 0 0 0.2"/>
+            <site name="l_toe_site"  pos=" 0.16 0 -0.055" size="0.03" rgba="0 1 0 0.2"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <camera name="side" pos="0 -2.6 0.55" xyaxes="1 0 0 0 0 1"/>
+  </worldbody>
+
+  <actuator>
+    <position name="hip" joint="hip" kp="400" kv="10" ctrlrange="-1.047 1.570" forcerange="-150 150"/>
+    <position name="knee"  joint="knee"  kp="300" kv="10" ctrlrange="0 2.356" forcerange="-150 150"/>
+    <position name="ankle" joint="ankle" kp="150" kv="5"  ctrlrange="-0.436 0.436" forcerange="-150 150"/>
+    <position name="l_hip" joint="l_hip" kp="400" kv="10" ctrlrange="-1.047 1.570" forcerange="-150 150"/>
+    <position name="l_knee"  joint="l_knee"  kp="300" kv="10" ctrlrange="0 2.356" forcerange="-150 150"/>
+    <position name="l_ankle" joint="l_ankle" kp="150" kv="5"  ctrlrange="-0.436 0.436" forcerange="-150 150"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="hip_pos"   joint="hip"/>
+    <jointvel name="hip_vel"   joint="hip"/>
+    <jointpos name="knee_pos"  joint="knee"/>
+    <jointvel name="knee_vel"  joint="knee"/>
+    <jointpos name="ankle_pos" joint="ankle"/>
+    <jointvel name="ankle_vel" joint="ankle"/>
+    <actuatorfrc name="hip_tau"   actuator="hip"/>
+    <actuatorfrc name="knee_tau"  actuator="knee"/>
+    <actuatorfrc name="ankle_tau" actuator="ankle"/>
+    <touch name="heel_force" site="heel_site"/>
+    <touch name="toe_force"  site="toe_site"/>
+    <jointpos name="l_hip_pos"   joint="l_hip"/>
+    <jointvel name="l_hip_vel"   joint="l_hip"/>
+    <jointpos name="l_knee_pos"  joint="l_knee"/>
+    <jointvel name="l_knee_vel"  joint="l_knee"/>
+    <jointpos name="l_ankle_pos" joint="l_ankle"/>
+    <jointvel name="l_ankle_vel" joint="l_ankle"/>
+    <actuatorfrc name="l_hip_tau"   actuator="l_hip"/>
+    <actuatorfrc name="l_knee_tau"  actuator="l_knee"/>
+    <actuatorfrc name="l_ankle_tau" actuator="l_ankle"/>
+    <touch name="l_heel_force" site="l_heel_site"/>
+    <touch name="l_toe_force"  site="l_toe_site"/>
+  </sensor>
+</mujoco>
