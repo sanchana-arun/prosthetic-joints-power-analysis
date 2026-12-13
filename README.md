@@ -2,6 +2,8 @@
 
 Powered prosthetic knees and ankles have seen widespread research and commercial adoption, while powered hips have received virtually none, largely due to heavy mechanical power and battery demands. This repository presents a MuJoCo simulation study of a bilateral, 3-joint human leg model (`two_legs.xml`) to investigate *when* hip power actually spikes during normal walking, how actuator stiffness affects efficiency under load and what that implies for designing battery-efficient powered hip prosthetics.
 
+To do this, I built four incremental C++ controllers (`controller_1.cpp` through `controller_4.cpp`), starting from an unloaded baseline and progressively adding more realistic ground reaction loads to isolate what makes hips need heavy mechanical power.
+
 ## Walking Demo
 
 [https://github.com/user-attachments/assets/video-id](https://github.com/user-attachments/assets/c64b2af7-d5ea-45b3-aa12-db6406f09717)
@@ -23,10 +25,10 @@ In the results/ directory, all *_pre.txt are the results when the simulation was
 ```text
 prosthetic-joints-power-analysis/
 ├── two_legs.xml                          # MuJoCo MJCF bilateral 3-DOF leg model
-├── hip_controller_1.cpp                  # Controller 1: Unloaded discrete-step baseline
-├── hip_controller_2.cpp                  # Controller 2: Linear interpolation + vertical GRF
-├── hip_controller_3.cpp                  # Controller 3: Constant forward GRF + ankle push-off
-├── hip_controller_4.cpp                  # Controller 4: Braking-to-propulsion horizontal GRF
+├── controller_1.cpp                  # Controller 1: Unloaded discrete-step baseline
+├── controller_2.cpp                  # Controller 2: Linear interpolation + vertical GRF
+├── controller_3.cpp                  # Controller 3: Constant forward GRF + ankle push-off
+├── controller_4.cpp                  # Controller 4: Braking-to-propulsion horizontal GRF
 ├── results/                              # Raw power logs (Low-Gain *_pre.txt & High-Gain *.txt)
 │   ├── run1_pre.txt / run1.txt
 │   ├── run2_pre.txt / run2.txt
