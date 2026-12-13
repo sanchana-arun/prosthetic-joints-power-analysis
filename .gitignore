@@ -3,8 +3,8 @@
 mujoco-3.1.6/
 hip.bak.cpp
 leg.xml
-.csv
-.py
+*.csv
+*.py
 run1
 run2
 run3
