@@ -110,10 +110,12 @@ int main(){
     double phase_duration = 0.15;    // (1.2/8)
     double total_power[2][3] = {};
     int steps = 0;
-    double avg_power[2][3] = {};
     double force = 735.75;    // (75kg body weight * 9.81)
     double horizontal_force = 150.0;
     double ankle_torque = -110.36;   // force * fore foot lever arm
+    double avg_power_total[2][3] = {};
+    double avg_power_positive[2][3] = {};
+    double total_power_positive[2][3] = {};
 
     while(d->time < total_time){
         int left_phase = static_cast<int>(d->time / phase_duration) % 8;
@@ -181,27 +183,45 @@ int main(){
             double vel_left = d->qvel[dof_left];
             double vel_right = d->qvel[dof_right];
 
-            double power_left  = fmax(0.0, tau_left * vel_left);
-            double power_right = fmax(0.0, tau_right * vel_right);
+            double power_left_tot = fabs(tau_left * vel_left);
+            double power_right_tot = fabs(tau_right * vel_right);
 
-            total_power[LEFT][j] += power_left;
-            total_power[RIGHT][j] += power_right;
+            double power_left_pos = fmax(0.0, tau_left * vel_left);
+            double power_right_pos = fmax(0.0, tau_right * vel_right);
+
+            total_power[LEFT][j] += power_left_tot;
+            total_power[RIGHT][j] += power_right_tot;
+
+            total_power_positive[LEFT][j] += power_left_pos;
+            total_power_positive[RIGHT][j] += power_right_pos;
         }
 
     }
 
     for(int i = 0; i < 3; i++){
-        avg_power[LEFT][i] = total_power[LEFT][i]/steps;
-        avg_power[RIGHT][i] = total_power[RIGHT][i]/steps;
+        avg_power_total[LEFT][i] = total_power[LEFT][i]/steps;
+        avg_power_total[RIGHT][i] = total_power[RIGHT][i]/steps;
+
+        avg_power_positive[LEFT][i] = total_power_positive[LEFT][i]/steps;
+        avg_power_positive[RIGHT][i] = total_power_positive[RIGHT][i]/steps;
     }
 
     cout << "Number of strides: " << total_time/1.2 << "\n"
-         << "Average Powers:\n"
-         << "LEFT Hip " << avg_power[LEFT][0] << "\n"
-         << "LEFT Knee " << avg_power[LEFT][1] << "\n"
-         << "LEFT Ankle " << avg_power[LEFT][2] << "\n"
-         << "RIGHT Hip " << avg_power[RIGHT][0] << "\n"
-         << "RIGHT Knee " << avg_power[RIGHT][1] << "\n"
-         << "RIGHT Ankle " << avg_power[RIGHT][2] << "\n";
+         << "Average Total Powers:\n"
+         << "LEFT Hip " << avg_power_total[LEFT][0] << "\n"
+         << "LEFT Knee " << avg_power_total[LEFT][1] << "\n"
+         << "LEFT Ankle " << avg_power_total[LEFT][2] << "\n"
+         << "RIGHT Hip " << avg_power_total[RIGHT][0] << "\n"
+         << "RIGHT Knee " << avg_power_total[RIGHT][1] << "\n"
+         << "RIGHT Ankle " << avg_power_total[RIGHT][2] << "\n";
+
+    cout << "---------------------------------------------\n"
+         << "Average Positive Powers:\n"
+         << "LEFT Hip " << avg_power_positive[LEFT][0] << "\n"
+         << "LEFT Knee " << avg_power_positive[LEFT][1] << "\n"
+         << "LEFT Ankle " << avg_power_positive[LEFT][2] << "\n"
+         << "RIGHT Hip " << avg_power_positive[RIGHT][0] << "\n"
+         << "RIGHT Knee " << avg_power_positive[RIGHT][1] << "\n"
+         << "RIGHT Ankle " << avg_power_positive[RIGHT][2] << "\n";
     
 }

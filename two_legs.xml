@@ -1,4 +1,4 @@
-<mujoco model="powered_hip_2leg">
+<mujoco model="2leg">
   <compiler angle="degree" autolimits="true"/>
   <option timestep="0.001" gravity="0 0 -9.81">
   </option>
@@ -91,6 +91,15 @@
     </body>
     <camera name="side" pos="0 -2.6 0.55" xyaxes="1 0 0 0 0 1"/>
   </worldbody>
+
+   <!-- <actuator>
+    <position name="hip" joint="hip" kp="400" kv="10" ctrlrange="-1.047 1.570" forcerange="-150 150"/>
+    <position name="knee"  joint="knee"  kp="300" kv="10" ctrlrange="0 2.356" forcerange="-150 150"/>
+    <position name="ankle" joint="ankle" kp="150" kv="5"  ctrlrange="-0.436 0.436" forcerange="-150 150"/>
+    <position name="l_hip" joint="l_hip" kp="400" kv="10" ctrlrange="-1.047 1.570" forcerange="-150 150"/>
+    <position name="l_knee"  joint="l_knee"  kp="300" kv="10" ctrlrange="0 2.356" forcerange="-150 150"/>
+    <position name="l_ankle" joint="l_ankle" kp="150" kv="5"  ctrlrange="-0.436 0.436" forcerange="-150 150"/>
+  </actuator> -->
 
   <actuator>
   <position name="hip"     joint="hip"     kp="1500" kv="50" ctrlrange="-1.047 1.570" forcerange="-500 500"/>
