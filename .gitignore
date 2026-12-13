@@ -10,4 +10,5 @@ run2
 run3
 run4
 run5
-*.png
+power_comparison.png
+hip_con_viewer.cpp
