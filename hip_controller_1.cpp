@@ -103,7 +103,7 @@ int main(){
 
     // cout << "right ankle joint: " << joint_id[RIGHT][ANKLE] << "\nleft knee actuator: " << actuator_id[LEFT][KNEE] << "\n";
 
-    double total_time = 6108.0;
+    double total_time = 108.0;
     double phase_duration = 0.15;    // (1.2/8)
     double total_power[2][3] = {};
     int steps = 0;
@@ -148,7 +148,7 @@ int main(){
         avg_power[RIGHT][i] = total_power[RIGHT][i]/steps;
     }
 
-    cout << "Number of steps: " << total_time/1.2 << "\n"
+    cout << "Number of strides: " << total_time/1.2 << "\n"
          << "Average Powers:\n"
          << "LEFT Hip " << avg_power[LEFT][0] << "\n"
          << "LEFT Knee " << avg_power[LEFT][1] << "\n"

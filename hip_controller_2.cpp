@@ -174,7 +174,7 @@ int main(){
         avg_power[RIGHT][i] = total_power[RIGHT][i]/steps;
     }
 
-    cout << "Number of steps: " << total_time/1.2 << "\n"
+    cout << "Number of strides: " << total_time/1.2 << "\n"
          << "Average Powers:\n"
          << "LEFT Hip " << avg_power[LEFT][0] << "\n"
          << "LEFT Knee " << avg_power[LEFT][1] << "\n"

@@ -1,0 +1,8 @@
+Number of strides: 90
+Average Powers:
+LEFT Hip 108.874
+LEFT Knee 98.0523
+LEFT Ankle 6.3625
+RIGHT Hip 108.453
+RIGHT Knee 98.3111
+RIGHT Ankle 6.40874
